@@ -16,7 +16,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npx wrangler deploy --config wrangler.jsonc
         env:
