@@ -11,11 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout frontend assets
+        uses: actions/checkout@v4
+        with:
+          repository: YuttanaPhi/pordee-frontend
+          path: frontend
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Build frontend assets
+        run: npm ci --prefix frontend && npm run build --prefix frontend && cp -R frontend/dist ./dist
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npx wrangler deploy --config wrangler.jsonc
         env:
