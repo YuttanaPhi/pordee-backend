@@ -1,0 +1,17 @@
+{
+  "main": "worker.js",
+  "name": "pordee",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "d1_databases": [{
+    "binding": "pordee_db",
+    "database_name": "pordee-db",
+    "database_id": "b02dc24e-f515-4a89-8ed8-351de9316123"
+  }],
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
